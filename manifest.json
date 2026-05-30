@@ -1,0 +1,36 @@
+{
+  "manifest_version": 3,
+  "name": "EdPuzzle Automator",
+  "version": "1.4",
+  "description": "Keeps EdPuzzle videos running while you work in other tabs.",
+  "permissions": ["scripting", "storage", "notifications", "alarms", "tabs"],
+  "host_permissions": [
+    "https://edpuzzle.com/*",
+    "https://www.youtube.com/*",
+    "https://www.youtube-nocookie.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["https://edpuzzle.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle",
+      "all_frames": false
+    },
+    {
+      "matches": [
+        "https://www.youtube.com/embed/*",
+        "https://www.youtube-nocookie.com/embed/*"
+      ],
+      "js": ["yt-iframe.js"],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "EdPuzzle Automator"
+  }
+}
