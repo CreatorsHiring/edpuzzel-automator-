@@ -12,7 +12,7 @@ EdPuzzle Automator is a Chrome extension designed to streamline EdPuzzle video p
 - Works on EdPuzzle pages and YouTube iframe embeds.
 
 ## Installation
-
+- First Download the zip file of this repository, then do the following steps
 1. Open Chrome and go to `chrome://extensions`.
 2. Enable `Developer mode` in the top-right corner.
 3. Click `Load unpacked`.
